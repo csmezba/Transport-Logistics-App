@@ -1,0 +1,6 @@
+{
+  "name": "Polaris Transport & Logistics",
+  "description": "Premium Canadian logistics, warehousing, transportation, and supply chain management portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
