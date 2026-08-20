@@ -21,10 +21,14 @@ export default function HomeView({
 
   useEffect(() => {
     if (videoRef.current) {
+      videoRef.current.defaultMuted = true;
       videoRef.current.muted = true;
-      videoRef.current.play().catch((err) => {
-        console.log("Video playback error or blocked:", err);
-      });
+      const playPromise = videoRef.current.play();
+      if (playPromise !== undefined) {
+        playPromise.catch((err) => {
+          console.warn("Autoplay prevented or video playback error:", err);
+        });
+      }
     }
   }, []);
 
@@ -78,13 +82,17 @@ export default function HomeView({
         {/* Background Cinematic Canadian Logistics Video Loop */}
         <video
           ref={videoRef}
-          src="../../public/video.mp4"
           autoPlay
           loop
           muted
+          defaultMuted
           playsInline
+          preload="auto"
           className="absolute inset-0 w-full h-full object-cover opacity-90 pointer-events-none z-0 filter brightness-[0.55] saturate-[0.85]"
-        />
+        >
+          <source src="/video.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
 
         {/* Background Overlay Graphic & Gradient Shading for high text contrast */}
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/40 to-transparent z-1 pointer-events-none" />
