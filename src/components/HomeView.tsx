@@ -78,7 +78,7 @@ export default function HomeView({
         {/* Background Cinematic Canadian Logistics Video Loop */}
         <video
           ref={videoRef}
-          src="/public/video.mp4"
+          src="../../public/video.mp4"
           autoPlay
           loop
           muted
